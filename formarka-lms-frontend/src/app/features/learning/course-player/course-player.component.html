@@ -1,0 +1,82 @@
+<div class="player-container" *ngIf="course">
+  <!-- Sidebar for course navigation -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-container" routerLink="/courses" style="cursor: pointer;">
+        <span class="brand-logo">FORMARKA</span>
+      </div>
+      <h2>{{ course.title }}</h2>
+      <p class="progress-info">Tu progreso: {{ courseService.getCourseProgress(course.id) }}% completado</p>
+    </div>
+
+    <div class="modules-list">
+      <div *ngFor="let module of course.modules" class="module-item">
+        <div class="module-title" (click)="toggleModule(module)">
+          <span>{{ module.title }}</span>
+          <span>{{ module.isOpen ? '▲' : '▼' }}</span>
+        </div>
+        
+        <ul class="lessons-list" *ngIf="module.isOpen">
+          <li 
+            *ngFor="let lesson of module.lessons" 
+            class="lesson-item"
+            [class.active]="currentLesson?.id === lesson.id"
+            (click)="selectLesson(lesson)"
+          >
+            <div class="status-icon" [class.completed]="lesson.isCompleted">
+              <span *ngIf="lesson.isCompleted">✓</span>
+            </div>
+            <span>{{ lesson.title }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main content area -->
+  <main class="main-content">
+    <!-- Video Section -->
+    <section class="video-section" *ngIf="currentLesson?.type === 'video'">
+      <iframe 
+        *ngIf="currentLesson?.contentUrl"
+        [src]="currentLesson!.contentUrl! | safe" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen
+      ></iframe>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="quiz-section" *ngIf="currentLesson?.type === 'quiz' && currentLesson?.quiz">
+      <app-quiz [quiz]="currentLesson!.quiz!" (onComplete)="markAsCompleted()"></app-quiz>
+    </section>
+
+    <!-- Lesson Info Section -->
+    <section class="content-info">
+      <div class="header-with-actions">
+        <h1>{{ currentLesson?.title }}</h1>
+        <div class="actions">
+          <button class="btn btn-primary" (click)="markAsCompleted()" [disabled]="currentLesson?.isCompleted">
+            {{ currentLesson?.isCompleted ? 'Completada ✓' : 'Marcar como completada' }}
+          </button>
+        </div>
+      </div>
+      
+      <p>Bienvenido a esta lección. Aquí aprenderás conceptos clave para fortalecer tu marca.</p>
+      
+      <!-- Resources Section -->
+      <div class="resources-container" *ngIf="currentLesson?.resources && currentLesson!.resources!.length > 0">
+        <h3>Recursos descargables</h3>
+        <div class="resource-list">
+          <a *ngFor="let res of currentLesson?.resources" [href]="res.url" class="resource-item" target="_blank">
+            <span class="res-icon">{{ res.type === 'pdf' ? '📄' : '📦' }}</span>
+            <div class="res-info">
+              <span class="res-title">{{ res.title }}</span>
+              <span class="res-type">{{ res.type | uppercase }}</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
