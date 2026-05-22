@@ -83,7 +83,7 @@ export class CourseService {
               "id": "l2_1",
               "title": "Psicología y Teoría del Color en Branding",
               "type": "video",
-              "contentUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+              "contentUrl": "https://www.youtube.com/embed/Wmn4heF9yXE?si=Vdc05urVBueXxJc-",
               "duration": "09:15",
               "isCompleted": false,
               "resources": [
@@ -132,7 +132,7 @@ export class CourseService {
               "duration": "07:40",
               "isCompleted": false,
               "resources": [
-                { "id": "r3_1", "title": "Tipografía Pro", "url": "https://drive.google.com/file/d/1tkdNjf7NnDQznCb2eUTNNhlbkq-ElbzM/view?usp=drive_link", "type": "pdf" }
+                { "id": "r3_1", "title": "Tipografía Pro", "url": "https://drive.google.com/file/d/1Lk7-UCp1kL8f3VRE_MsUHHFQguSsVtk3/view?usp=drive_link", "type": "pdf" }
               ]
             },
             {

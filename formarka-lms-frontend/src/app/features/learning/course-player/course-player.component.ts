@@ -20,6 +20,8 @@ export class CoursePlayerComponent implements OnInit {
   progress: number = 0;
   showCelebration: boolean = false;
   userName: string = '';
+  isSidebarOpen: boolean = true;
+  window = window;
   
   constructor(
     public courseService: CourseService,
@@ -34,6 +36,15 @@ export class CoursePlayerComponent implements OnInit {
     if (courseId) {
       this.loadCourse(courseId);
     }
+    
+    // Check screen size on init
+    if (window.innerWidth <= 1024) {
+      this.isSidebarOpen = false;
+    }
+  }
+
+  toggleSidebar() {
+    this.isSidebarOpen = !this.isSidebarOpen;
   }
 
   loadCourse(id: string) {

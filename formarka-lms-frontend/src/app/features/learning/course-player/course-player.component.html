@@ -1,6 +1,12 @@
-<div class="player-container" *ngIf="course">
+<div class="player-container" *ngIf="course" [class.sidebar-closed]="!isSidebarOpen">
+  <!-- Mobile Sidebar Toggle -->
+  <button class="sidebar-toggle" (click)="toggleSidebar()" [class.active]="isSidebarOpen" aria-label="Toggle navigation">
+    <span class="toggle-icon">{{ isSidebarOpen ? '✕' : '☰' }}</span>
+    <span class="toggle-text">Contenido del curso</span>
+  </button>
+
   <!-- Sidebar for course navigation -->
-  <aside class="sidebar">
+  <aside class="sidebar" [class.open]="isSidebarOpen">
     <div class="sidebar-header">
       <div class="logo-container" routerLink="/courses" style="cursor: pointer;">
         <span class="brand-logo">FORMARKA</span>
@@ -26,7 +32,7 @@
             *ngFor="let lesson of module.lessons" 
             class="lesson-item"
             [class.active]="currentLesson?.id === lesson.id"
-            (click)="selectLesson(lesson)"
+            (click)="selectLesson(lesson); (isSidebarOpen && window.innerWidth <= 1024) ? toggleSidebar() : null"
           >
             <div class="status-icon" [class.completed]="lesson.isCompleted">
               <span *ngIf="lesson.isCompleted">✓</span>
@@ -43,6 +49,9 @@
       </button>
     </div>
   </aside>
+
+  <!-- Mobile Overlay -->
+  <div class="mobile-overlay" *ngIf="isSidebarOpen" (click)="toggleSidebar()"></div>
 
   <!-- Main content area -->
   <main class="main-content">
