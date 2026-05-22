@@ -14,8 +14,8 @@ import { delay, tap } from 'rxjs/operators';
 export class AuthService {
   // Mock users as requested: 2 admins, 2 teachers, 2 students
   private _users: User[] = [
-    { id: 'a1', email: 'admin1@formarka.com', name: 'Esteban Administrador', role: 'admin' },
-    { id: 'a2', email: 'admin2@formarka.com', name: 'Laura Admin', role: 'admin' },
+    { id: 'a1', email: 'admin1@formarka.com', name: 'Luisa administradora', role: 'admin' },
+    { id: 'a2', email: 'admin2@formarka.com', name: 'Camila administradora', role: 'admin' },
     { id: 't1', email: 'profesor1@formarka.com', name: 'Luis Instructor', role: 'teacher', specialty: 'Diseño de Marca' },
     { id: 't2', email: 'profesor2@formarka.com', name: 'Maria Experta', role: 'teacher', specialty: 'Marketing Digital' },
     { id: 's1', email: 'alumno1@formarka.com', name: 'Juan Alumno', role: 'student', enrolledCourses: ['1'] },
@@ -36,17 +36,17 @@ export class AuthService {
   login(email: string, password: string): Observable<User> {
     console.log('Mock login initiated with:', email);
     
-    // BACKEND REQUEST (Commented out):
-    // return this.http.post<User>('/api/auth/login', { email, password }).pipe(
-    //   tap(user => this.setCurrentUser(user))
-    // );
+    // Password must be '012345' as requested
+    if (password !== '012345') {
+      return throwError(() => new Error('Contraseña incorrecta. Debe ser del 0 al 5 (012345)'));
+    }
 
     const user = this._users.find(u => u.email === email);
     if (user) {
       this.setCurrentUser(user);
       return of(user).pipe(delay(800));
     }
-    return throwError(() => new Error('Credenciales inválidas'));
+    return throwError(() => new Error('Usuario no encontrado'));
   }
 
   private setCurrentUser(user: User): void {

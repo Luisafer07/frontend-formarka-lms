@@ -18,7 +18,7 @@ export class CourseService {
       "id": "1",
       "title": "Construye tu Marca desde Cero",
       "description": "Aprende los fundamentos del diseño de marca para emprendedores.",
-      "thumbnailUrl": "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800",
+      "thumbnailUrl": "construye tu marca.png",
       "category": "Diseño",
       "level": "básico",
       "instructorName": "Profe Luis",
@@ -42,7 +42,7 @@ export class CourseService {
               "duration": "08:45",
               "isCompleted": true,
               "resources": [
-                { "id": "r1_1", "title": "Aspectos clave de la estrategia de marca", "url": "https://drive.google.com/file/d/1-fx3U_cBvjL_Jo33joe45qldqXkjPOYe/view?usp=sharing", "type": "pdf" }
+                { "id": "r1_1", "title": "Aspectos clave de la estrategia de marca", "url": "https://drive.google.com/file/d/1zu50WntNXq7djVGU8FIsUjy1ERrUqS5P/view?usp=sharing", "type": "pdf" }
               ]
             },
             {
@@ -87,7 +87,7 @@ export class CourseService {
               "duration": "09:15",
               "isCompleted": false,
               "resources": [
-                { "id": "r2_1", "title": "Color profesional", "url": "https://drive.google.com/file/d/1vNoaI4kSh5O7p5y5v_1R1cW-6kCgT4rb/view?usp=sharing", "type": "pdf" }
+                { "id": "r2_1", "title": "Color profesional", "url": "https://drive.google.com/file/d/1kOLtEwzAOXBffq0XiSclJGJSgYVTdEZQ/view?usp=sharing", "type": "pdf" }
               ]
             },
             {
@@ -132,7 +132,7 @@ export class CourseService {
               "duration": "07:40",
               "isCompleted": false,
               "resources": [
-                { "id": "r3_1", "title": "Tipografía Pro", "url": "https://drive.google.com/file/d/1jGzVjXz7eE0eSX73o5AaY3KfriTxt34q/view?usp=sharing", "type": "pdf" }
+                { "id": "r3_1", "title": "Tipografía Pro", "url": "https://drive.google.com/file/d/1tkdNjf7NnDQznCb2eUTNNhlbkq-ElbzM/view?usp=drive_link", "type": "pdf" }
               ]
             },
             {
@@ -170,7 +170,7 @@ export class CourseService {
       "id": "2",
       "title": "Estrategia de Contenido para Redes",
       "description": "Cómo crear contenido que conecte con tu audiencia.",
-      "thumbnailUrl": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800",
+      "thumbnailUrl": "estrategia marketing.png",
       "category": "Marketing",
       "level": "intermedio",
       "instructorName": "Profe Maria",
@@ -220,7 +220,7 @@ export class CourseService {
       "id": "3",
       "title": "Fotografía de Producto con Celular",
       "description": "Haz que tus productos luzcan profesionales con tu smartphone.",
-      "thumbnailUrl": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800",
+      "thumbnailUrl": "fotografia productos.png",
       "category": "Fotografía",
       "level": "básico",
       "instructorName": "Profe Lucas",

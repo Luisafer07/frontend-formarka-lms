@@ -12,28 +12,39 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
     <header class="header">
       <div class="container header-content">
         <div class="logo-area" routerLink="/">
-          <img src="logo.png" alt="Formarka Logo" class="logo" onerror="this.src='https://placehold.co/120x40/1a1a1a/f4f4f4?text=FORMARKA'">
+          <img src="logo formarka.png" alt="Formarka Logo" class="logo" onerror="this.src='https://placehold.co/120x40/1a1a1a/f4f4f4?text=FORMARKA'">
         </div>
-        
-        <nav class="nav">
-          <a routerLink="/courses" routerLinkActive="active">Catálogo</a>
-          <a routerLink="/my-courses" routerLinkActive="active" *ngIf="authService.currentUser()">Mis Cursos</a>
-          <a routerLink="/admin" routerLinkActive="active" *ngIf="authService.currentUser()?.role === 'admin' || authService.currentUser()?.role === 'teacher'">Administración</a>
-        </nav>
 
-        <div class="user-area">
-          <ng-container *ngIf="authService.currentUser() as user; else guest">
-            <div class="user-profile">
-              <span class="user-name">{{ user.name }}</span>
-              <img [src]="user.photoUrl || 'default-avatar.png'" class="avatar" onerror="this.src='default-avatar.png'">
-              <button class="logout-btn" (click)="logout()">Cerrar Sesión</button>
-            </div>
-          </ng-container>
-          <ng-template #guest>
-            <app-button variant="outline" routerLink="/auth/login">Iniciar Sesión</app-button>
-          </ng-template>
+        <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        
+        <div class="nav-container" [class.open]="isMenuOpen">
+          <nav class="nav">
+            <a routerLink="/courses" routerLinkActive="active" (click)="closeMenu()">Catálogo</a>
+            <a routerLink="/my-courses" routerLinkActive="active" *ngIf="authService.currentUser()" (click)="closeMenu()">Mis Cursos</a>
+            <a routerLink="/admin" routerLinkActive="active" *ngIf="authService.currentUser()?.role === 'admin' || authService.currentUser()?.role === 'teacher'" (click)="closeMenu()">Administración</a>
+          </nav>
+
+          <div class="user-area">
+            <ng-container *ngIf="authService.currentUser() as user; else guest">
+              <div class="user-profile">
+                <div class="user-info">
+                  <span class="user-name">{{ user.name }}</span>
+                  <button class="logout-btn" (click)="logout(); closeMenu()">Cerrar Sesión</button>
+                </div>
+                <img [src]="user.photoUrl || 'default-avatar.png'" class="avatar" onerror="this.src='default-avatar.png'">
+              </div>
+            </ng-container>
+            <ng-template #guest>
+              <app-button variant="outline" routerLink="/auth/login" (click)="closeMenu()">Iniciar Sesión</app-button>
+            </ng-template>
+          </div>
         </div>
       </div>
+      <div class="mobile-overlay" *ngIf="isMenuOpen" (click)="closeMenu()"></div>
     </header>
   `,
   styles: [`
@@ -58,6 +69,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       justify-content: space-between;
       align-items: center;
       width: 100%;
+      position: relative;
     }
 
     .logo-area {
@@ -65,6 +77,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       display: flex;
       align-items: center;
       transition: transform 0.3s ease;
+      z-index: 1002;
     }
 
     .logo-area:hover {
@@ -75,6 +88,12 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       height: 100px;
       width: auto;
       object-fit: contain;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      gap: 40px;
     }
 
     .nav {
@@ -129,6 +148,12 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       border: 1.5px solid rgba(78, 7, 103, 0.05);
     }
 
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
     .user-name {
       font-size: 0.95rem;
       font-weight: 800;
@@ -148,7 +173,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       background: none;
       border: none;
       color: #ef4444;
-      font-size: 0.85rem;
+      font-size: 0.75rem;
       cursor: pointer;
       font-weight: 700;
       text-transform: uppercase;
@@ -160,10 +185,160 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
     .logout-btn:hover {
       color: #b91c1c;
     }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 1002;
+    }
+
+    .menu-toggle span {
+      width: 100%;
+      height: 3px;
+      background-color: var(--brand-purple-deep);
+      border-radius: 10px;
+      transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .mobile-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+    }
+
+    @media (max-width: 1024px) {
+      .header {
+        min-height: 90px;
+      }
+
+      .logo {
+        height: 70px;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-container {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 320px;
+        height: 100vh;
+        background: white;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 120px 40px;
+        transition: right 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+        box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        z-index: 1001;
+        gap: 40px;
+      }
+
+      .nav-container.open {
+        right: 0;
+      }
+
+      .nav {
+        flex-direction: column;
+        gap: 24px;
+        width: 100%;
+      }
+
+      .nav a {
+        font-size: 1.2rem;
+        width: 100%;
+      }
+
+      .user-area {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        margin-top: 20px;
+        border-top: 1px solid rgba(0,0,0,0.05);
+        padding-top: 30px;
+      }
+
+      .user-profile {
+        width: 100%;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        background: transparent;
+        padding: 0;
+        border: none;
+      }
+
+      .user-info {
+        align-items: flex-start;
+      }
+
+      .user-name {
+        font-size: 1.1rem;
+      }
+
+      .logout-btn {
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header {
+        min-height: 80px;
+      }
+
+      .logo {
+        height: 55px;
+      }
+
+      .nav-container {
+        width: 90%;
+      }
+    }
   `]
 })
 export class HeaderComponent {
+  isMenuOpen = false;
+
   constructor(public authService: AuthService) {}
+
+  toggleMenu() {
+    this.isMenuOpen = !this.isMenuOpen;
+    if (this.isMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'auto';
+    }
+  }
+
+  closeMenu() {
+    this.isMenuOpen = false;
+    document.body.style.overflow = 'auto';
+  }
 
   logout() {
     this.authService.logout();

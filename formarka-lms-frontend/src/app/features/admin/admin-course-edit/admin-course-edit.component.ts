@@ -125,9 +125,44 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
                     </div>
                     
                     <div class="lesson-details">
-                      <div class="form-row">
-                        <app-form-field label="URL Contenido / Video" [control]="getLessonControl(i, j, 'contentUrl')" placeholder="Link de YouTube o Recurso"></app-form-field>
-                        <app-form-field label="Duración (min)" [control]="getLessonControl(i, j, 'duration')" placeholder="10:00"></app-form-field>
+                      <div [ngSwitch]="lesson.value.type">
+                        <!-- Video: URL + Duration -->
+                        <div *ngSwitchCase="'video'" class="form-row">
+                          <app-form-field label="Enlace del Video (YouTube/Vimeo)" [control]="getLessonControl(i, j, 'contentUrl')" placeholder="https://youtube.com/watch?v=..."></app-form-field>
+                          <app-form-field label="Duración (min)" [control]="getLessonControl(i, j, 'duration')" placeholder="Ej. 10:00"></app-form-field>
+                        </div>
+
+                        <!-- Text: Textarea for content -->
+                        <div *ngSwitchCase="'text'" class="form-field">
+                          <label class="label">Contenido de la Lección</label>
+                          <textarea formControlName="contentUrl" class="textarea-input" rows="4" placeholder="Escribe aquí el texto o contenido de la lección..."></textarea>
+                        </div>
+
+                        <!-- File: URL only -->
+                        <div *ngSwitchCase="'file'" class="form-row">
+                          <app-form-field label="URL del Archivo / Recurso" [control]="getLessonControl(i, j, 'contentUrl')" placeholder="Link de descarga (Google Drive, Dropbox, etc)"></app-form-field>
+                          <div class="type-info">
+                            <p>Esta lección permite descargar un archivo directamente.</p>
+                          </div>
+                        </div>
+
+                        <!-- Quiz: URL + Duration -->
+                        <div *ngSwitchCase="'quiz'" class="form-row">
+                          <app-form-field label="Enlace al Cuestionario" [control]="getLessonControl(i, j, 'contentUrl')" placeholder="URL del quiz o evaluación"></app-form-field>
+                          <app-form-field label="Tiempo Sugerido (min)" [control]="getLessonControl(i, j, 'duration')" placeholder="Ej. 15:00"></app-form-field>
+                        </div>
+
+                        <!-- Deliverable: Instructions -->
+                        <div *ngSwitchCase="'deliverable'" class="form-field">
+                          <label class="label">Instrucciones del Entregable</label>
+                          <textarea formControlName="contentUrl" class="textarea-input" rows="3" placeholder="Describe qué deben entregar los alumnos..."></textarea>
+                        </div>
+
+                        <!-- Fallback -->
+                        <div *ngSwitchDefault class="form-row">
+                          <app-form-field label="URL Contenido" [control]="getLessonControl(i, j, 'contentUrl')" placeholder="Link del recurso"></app-form-field>
+                          <app-form-field label="Duración" [control]="getLessonControl(i, j, 'duration')" placeholder="00:00"></app-form-field>
+                        </div>
                       </div>
                       
                       <!-- Resources inside lesson -->
@@ -219,6 +254,8 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
 
     .form-actions { display: flex; justify-content: flex-end; gap: 20px; padding: 40px 0; }
     .delete-icon-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; }
+    .type-info { display: flex; align-items: center; color: #666; font-size: 0.85rem; padding: 12px; background: #f8fafc; border-radius: 12px; border: 1px dashed #cbd5e1; }
+    .type-info p { margin: 0; line-height: 1.4; }
   `]
 })
 export class AdminCourseEditComponent implements OnInit {
